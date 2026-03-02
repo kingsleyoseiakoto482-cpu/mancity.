@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="City Pulse - The ultimate Manchester City FC updates platform. Real-time news, fixtures, standings, and player updates.">
+    <meta name="keywords" content="Manchester City, Man City, MCFC, Premier League, Football, Soccer, Etihad Stadium">
+    <meta name="author" content="Rex">
+    <title>City Pulse | Manchester City FC Updates</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <img src="https://kimi-web-img.moonshot.cn/img/cdn.freebiesupply.com/5580449fa55e887865477cb541c05efae45f1583.png" alt="Man City Logo" class="loader-logo">
+            <div class="loader-bar"></div>
+            <p class="loader-text">Loading City Pulse...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.freebiesupply.com/5580449fa55e887865477cb541c05efae45f1583.png" alt="Man City Logo">
+                <span class="logo-text">CITY<span>PULSE</span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#news" class="nav-link">News</a></li>
+                <li><a href="#fixtures" class="nav-link">Fixtures</a></li>
+                <li><a href="#standings" class="nav-link">Standings</a></li>
+                <li><a href="#squad" class="nav-link">Squad</a></li>
+                <li><a href="#stats" class="nav-link">Stats</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                <button class="mobile-toggle" id="mobileToggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" placeholder="Search news, players, fixtures..." id="searchInput">
+            <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <img src="https://kimi-web-img.moonshot.cn/img/www.mancity.com/652adf2a4712b0b26148f046b64f9bcaa0a84f01.jpg" alt="Etihad Stadium">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">LIVE UPDATES</div>
+            <h1 class="hero-title">MANCHESTER CITY</h1>
+            <p class="hero-subtitle">2nd in Premier League • 53 Points • Chasing Glory</p>
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <span class="stat-num">16</span>
+                    <span class="stat-label">Wins</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">5</span>
+                    <span class="stat-label">Draws</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">5</span>
+                    <span class="stat-label">Losses</span>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#fixtures" class="btn btn-primary">Next Match <i class="fas fa-arrow-right"></i></a>
+                <a href="#standings" class="btn btn-secondary">View Table</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Breaking News Ticker -->
+    <div class="news-ticker">
+        <div class="ticker-label">BREAKING</div>
+        <div class="ticker-content">
+            <div class="ticker-item">Man City defeat Fulham 3-0 at the Etihad - Haaland scores brace</div>
+            <div class="ticker-item">Kevin De Bruyne announces departure at end of season</div>
+            <div class="ticker-item">City through to FA Cup Fifth Round after 2-0 win vs Salford</div>
+            <div class="ticker-item">Champions League Round of 16 draw announced</div>
+        </div>
+    </div>
+
+    <!-- Latest News Section -->
+    <section id="news" class="section news-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Latest <span>Updates</span></h2>
+                <a href="#" class="view-all">View All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="news-grid" id="newsGrid">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Match Countdown -->
+    <section class="countdown-section">
+        <div class="container">
+            <div class="countdown-card">
+                <div class="match-teams">
+                    <div class="team home">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.freebiesupply.com/5580449fa55e887865477cb541c05efae45f1583.png" alt="Man City">
+                        <span>Man City</span>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="team away">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.freebiesupply.com/5580449fa55e887865477cb541c05efae45f1583.png" alt="Newcastle" class="opponent-logo">
+                        <span>Newcastle</span>
+                    </div>
+                </div>
+                <div class="countdown-timer" id="countdown">
+                    <div class="time-unit">
+                        <span id="days">00</span>
+                        <label>Days</label>
+                    </div>
+                    <div class="time-unit">
+                        <span id="hours">00</span>
+                        <label>Hours</label>
+                    </div>
+                    <div class="time-unit">
+                        <span id="minutes">00</span>
+                        <label>Mins</label>
+                    </div>
+                    <div class="time-unit">
+                        <span id="seconds">00</span>
+                        <label>Secs</label>
+                    </div>
+                </div>
+                <p class="match-info">Premier League • Etihad Stadium • Feb 21, 2026 • 20:00 GMT</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fixtures Section -->
+    <section id="fixtures" class="section fixtures-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Fixtures & <span>Results</span></h2>
+                <div class="filter-tabs">
+                    <button class="tab-btn active" data-filter="all">All</button>
+                    <button class="tab-btn" data-filter="premier">Premier League</button>
+                    <button class="tab-btn" data-filter="ucl">Champions League</button>
+                    <button class="tab-btn" data-filter="cup">Cups</button>
+                </div>
+            </div>
+            <div class="fixtures-list" id="fixturesList">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Standings Section -->
+    <section id="standings" class="section standings-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Premier League <span>Table</span></h2>
+                <span class="live-badge">Live</span>
+            </div>
+            <div class="table-container">
+                <table class="standings-table" id="standingsTable">
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Club</th>
+                            <th>MP</th>
+                            <th>W</th>
+                            <th>D</th>
+                            <th>L</th>
+                            <th>GD</th>
+                            <th>Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standingsBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Squad Section -->
+    <section id="squad" class="section squad-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">First <span>Team</span></h2>
+                <p class="section-subtitle">2025/26 Season Squad</p>
+            </div>
+            <div class="squad-photo">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.mancity.com/65610f17fbab3438270d28bde646a6fb239c3102.png" alt="Manchester City Squad 2025/26">
+            </div>
+            <div class="player-grid" id="playerGrid">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="section stats-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Season <span>Statistics</span></h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card top-scorer">
+                    <div class="stat-header">
+                        <i class="fas fa-futbol"></i>
+                        <span>Top Scorer</span>
+                    </div>
+                    <div class="stat-player">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img.uefa.com/3770fe90db8f0789c32359fe2fbbf715d5b36636.webp" alt="Erling Haaland">
+                        <div class="player-info">
+                            <h3>Erling Haaland</h3>
+                            <p class="stat-num">22 Goals</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card top-assist">
+                    <div class="stat-header">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Top Assists</span>
+                    </div>
+                    <div class="stat-player">
+                        <img src="https://kimi-web-img.moonshot.cn/img/images2.minutemediacdn.com/0c8a5667714018f4065d7a05268392489d67419e.jpg" alt="Rayan Cherki">
+                        <div class="player-info">
+                            <h3>Rayan Cherki</h3>
+                            <p class="stat-num">7 Assists</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card rating">
+                    <div class="stat-header">
+                        <i class="fas fa-star"></i>
+                        <span>Top Rating</span>
+                    </div>
+                    <div class="stat-player">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img.uefa.com/3770fe90db8f0789c32359fe2fbbf715d5b36636.webp" alt="Erling Haaland">
+                        <div class="player-info">
+                            <h3>Erling Haaland</h3>
+                            <p class="stat-num">7.54 Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Never Miss an Update</h2>
+                <p>Subscribe to get instant notifications about matches, transfers, and breaking news.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.freebiesupply.com/5580449fa55e887865477cb541c05efae45f1583.png" alt="Man City Logo">
+                    <h3>CITY<span>PULSE</span></h3>
+                    <p>Your ultimate source for Manchester City FC updates, statistics, and exclusive content.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#news">Latest News</a></li>
+                        <li><a href="#fixtures">Fixtures</a></li>
+                        <li><a href="#standings">Standings</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Club</h4>
+                    <ul>
+                        <li><a href="#squad">First Team</a></li>
+                        <li><a href="#">Academy</a></li>
+                        <li><a href="#">Women's Team</a></li>
+                        <li><a href="#">History</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-user"></i> Owner: Rex</p>
+                    <p><i class="fas fa-user-shield"></i> Admin: Marvin</p>
+                    <p><i class="fas fa-envelope"></i> admin@citypulse.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 City Pulse. All rights reserved. Not affiliated with Manchester City Football Club.</p>
+                <div class="footer-admin">
+                    <span>Managed by Marvin</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
